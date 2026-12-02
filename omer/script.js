@@ -1,3 +1,12 @@
+// Remove referral tracking from the visible address while preserving other parameters and anchors.
+(() => {
+  const url = new URL(window.location.href);
+  let changed = false;
+  for (const key of [...url.searchParams.keys()]) {
+    if (key.toLowerCase().startsWith('utm_')) { url.searchParams.delete(key); changed = true; }
+  }
+  if (changed) window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+})();
 (() => {
   'use strict';
   const menu = document.querySelector('.nav-toggle');
